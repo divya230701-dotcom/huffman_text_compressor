@@ -8,6 +8,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
 
         HuffmanCompressor compressor = new HuffmanCompressor();
+        HistoryManager history = new HistoryManager();
 
         String originalText = "";
         String compressedText = "";
@@ -26,7 +27,10 @@ public class Main {
             System.out.println("4. View Character Frequencies");
             System.out.println("5. View Huffman Codes");
             System.out.println("6. View Compression Statistics");
-            System.out.println("7. Exit");
+            System.out.println("7. View Compression History");
+            System.out.println("8. Search Compression History");
+            System.out.println("9. Delete History Record");
+            System.out.println("10. Exit");
 
             System.out.print("\nEnter your choice: ");
 
@@ -38,24 +42,45 @@ public class Main {
                 case 1:
                     System.out.println("Enter your text:");
                     originalText = sc.nextLine();
+
+                    compressedText = "";
+
                     System.out.println("Text saved successfully!");
                     break;
 
                 case 2:
                     if (originalText.isEmpty()) {
+
                         System.out.println("Please enter text first!");
+
                     } else {
+
                         compressedText = compressor.compress(originalText);
+
                         System.out.println("Text compressed successfully!");
                         System.out.println("Compressed Text: " + compressedText);
+
+                        int originalSize = originalText.length() * 8;
+                        int compressedSize = compressedText.length();
+
+                        history.saveCompression(
+                            originalText,
+                            compressedText,
+                            originalSize,
+                            compressedSize
+                        );
                     }
                     break;
 
                 case 3:
                     if (compressedText.isEmpty()) {
+
                         System.out.println("Please compress text first!");
+
                     } else {
+
                         String result = compressor.decompress(compressedText);
+
                         System.out.println("Decompressed Text: " + result);
                     }
                     break;
@@ -73,6 +98,24 @@ public class Main {
                     break;
 
                 case 7:
+                    history.viewHistory();
+                    break;
+
+                case 8:
+                    System.out.print("Enter Record ID to search: ");
+                    int searchId = sc.nextInt();
+
+                    history.searchHistory(searchId);
+                    break;
+
+                case 9:
+                    System.out.print("Enter Record ID to delete: ");
+                    int deleteId = sc.nextInt();
+
+                    history.deleteHistory(deleteId);
+                    break;
+
+                case 10:
                     System.out.println("Thank you for using Huffman Compressor!");
                     break;
 
@@ -80,7 +123,7 @@ public class Main {
                     System.out.println("Invalid choice! Try again.");
             }
 
-        } while (choice != 7);
+        } while (choice != 10);
 
         sc.close();
     }
