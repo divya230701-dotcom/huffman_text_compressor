@@ -9,7 +9,7 @@ public class Main {
 
         HuffmanCompressor compressor = new HuffmanCompressor();
         HistoryManager history = new HistoryManager();
-        TextLengthAnalyzer analyzer = new TextLengthAnalyzer();
+        LiveFrequencyCounter liveCounter = new LiveFrequencyCounter();
 
         String originalText = "";
         String compressedText = "";
@@ -31,7 +31,7 @@ public class Main {
             System.out.println("7. View Compression History");
             System.out.println("8. Search Compression History");
             System.out.println("9. Delete History Record");
-            System.out.println("10. Text Length Analyzer");
+            System.out.println("10. Live Character Frequency Counter");
             System.out.println("11. Exit");
 
             System.out.print("\nEnter your choice: ");
@@ -118,14 +118,7 @@ public class Main {
                     break;
 
                 case 10:
-                    if (originalText.isEmpty()) {
-
-                        System.out.println("Please enter text first!");
-
-                    } else {
-
-                        analyzer.analyzeText(originalText);
-                    }
+                    liveCounter.start();
                     break;
 
                 case 11:
