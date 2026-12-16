@@ -9,6 +9,8 @@ public class Main {
 
         HuffmanCompressor compressor = new HuffmanCompressor();
         HistoryManager history = new HistoryManager();
+        LiveFrequencyCounter liveCounter = new LiveFrequencyCounter();
+        TextComparator comparator = new TextComparator();
 
         String originalText = "";
         String compressedText = "";
@@ -30,7 +32,9 @@ public class Main {
             System.out.println("7. View Compression History");
             System.out.println("8. Search Compression History");
             System.out.println("9. Delete History Record");
-            System.out.println("10. Exit");
+            System.out.println("10. Live Character Frequency Counter");
+            System.out.println("11. Compare Two Texts");
+            System.out.println("12. Exit");
 
             System.out.print("\nEnter your choice: ");
 
@@ -116,6 +120,14 @@ public class Main {
                     break;
 
                 case 10:
+                    liveCounter.start();
+                    break;
+
+                case 11:
+                    comparator.run(sc);
+                    break;
+
+                case 12:
                     System.out.println("Thank you for using Huffman Compressor!");
                     break;
 
@@ -123,7 +135,7 @@ public class Main {
                     System.out.println("Invalid choice! Try again.");
             }
 
-        } while (choice != 10);
+        } while (choice != 12);
 
         sc.close();
     }
